@@ -27,7 +27,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{line-height:1.15;background:var(--bg);font-family:'Suat El Yazisi',sans-serif;color:var(--text);min-height:100dvh;overscroll-behavior:none}
-.header{padding:52px 20px 16px;background:linear-gradient(180deg,rgba(244,162,97,0.08) 0%,transparent 100%);border-bottom:1px solid var(--border)}
+.header{padding:18px 20px 12px;background:linear-gradient(180deg,rgba(244,162,97,0.08) 0%,transparent 100%);border-bottom:1px solid var(--border)}
 .header h1{font-family:'Suat El Yazisi',sans-serif;font-size:32.5px;letter-spacing:-.5px;background:linear-gradient(135deg,var(--ragip),var(--nusret));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .header p{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap}
 .child-tabs{display:flex;border-bottom:1px solid var(--border);background:var(--surface)}
@@ -90,7 +90,7 @@ body{line-height:1.15;background:var(--bg);font-family:'Suat El Yazisi',sans-ser
 .btn-del:active{color:#ff6b6b}
 .empty-state{text-align:center;color:var(--muted);font-size:16px;padding:20px}
 .header{position:relative}
-.sync-icon{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:color .3s}
+.sync-icon{position:absolute;top:20px;right:20px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:color .3s}
 .sync-icon .sync-tick{opacity:0;transition:opacity .3s}
 .sync-icon.ok{color:#58d68d}.sync-icon.ok .sync-tick{opacity:1}
 .sync-icon.syncing{color:#f4d03f;animation:pulse 1s infinite}
@@ -539,7 +539,7 @@ function renderChart(){
       pan:{enabled:true,mode:'xy',onPanComplete:syncZoomUi},
       zoom:{wheel:{enabled:true},pinch:{enabled:true},mode:'xy',onZoomComplete:syncZoomUi}
     },
-    tooltip:{
+    tooltip:{enabled:false,
       backgroundColor:'rgba(30,30,53,0.97)',titleColor:'#e8e8f0',bodyColor:'#a0a0c0',
       borderColor:'rgba(255,255,255,0.1)',borderWidth:1,padding:10,
       titleFont:{family:'Suat El Yazisi',weight:'600',size:15},bodyFont:{family:'Suat El Yazisi',size:15},
