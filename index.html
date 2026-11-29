@@ -14,6 +14,8 @@
 <title>Ragıp & Nusret · Büyüme</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hammer.js/2.0.8/hammer.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-zoom/2.0.1/chartjs-plugin-zoom.min.js"></script>
 <style>
 :root {
   --bg:#0f0f1a;--surface:#16162a;--card:#1e1e35;--card2:#232340;
@@ -60,6 +62,11 @@ body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text);min
 
 .chart-card{margin:0 16px 4px;background:var(--card);border-radius:18px;border:1px solid var(--border);padding:16px}
 .chart-wrap{position:relative;height:260px}
+.chart-bar{display:flex;align-items:center;justify-content:space-between;min-height:26px;margin-bottom:6px}
+.zoom-hint{font-size:11px;color:var(--muted);opacity:.8}
+.zoom-reset{display:none;padding:5px 12px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer}
+.zoom-reset:active{transform:scale(.96)}
+#mainChart{touch-action:pan-y}
 .add-section{margin:0 16px 14px;background:var(--card);border-radius:18px;border:1px solid var(--border);padding:16px}
 .add-section h3{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px}
 .input-row{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;margin-bottom:12px}
@@ -132,6 +139,10 @@ body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text);min
   </div>
 
   <div class="chart-card">
+    <div class="chart-bar">
+      <span class="zoom-hint" id="zoomHint">🔍 İki parmakla yakınlaştır</span>
+      <button class="zoom-reset" id="zoomReset" onclick="resetChartZoom()">Sıfırla</button>
+    </div>
     <div class="chart-wrap"><canvas id="mainChart"></canvas></div>
   </div>
   <div class="ref-note" id="refNote">Neyzi O. et al., J Clin Res Pediatr Endocrinol 2015;7(4):280-293</div>
@@ -523,7 +534,13 @@ function renderChart(){
   const unit=isBMI?' kg/m²':activeMetric==='height'?' cm':' kg';
   chartInstance=new Chart(ctx,{type:'line',data:{datasets},options:{
     responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-    plugins:{legend:{display:false},tooltip:{
+    plugins:{legend:{display:false},
+    zoom:{
+      limits:{x:{min:0,max:216,minRange:6},y:{min:'original',max:'original',minRange:2}},
+      pan:{enabled:true,mode:'xy',onPanComplete:syncZoomUi},
+      zoom:{wheel:{enabled:true},pinch:{enabled:true},mode:'xy',onZoomComplete:syncZoomUi}
+    },
+    tooltip:{
       backgroundColor:'rgba(30,30,53,0.97)',titleColor:'#e8e8f0',bodyColor:'#a0a0c0',
       borderColor:'rgba(255,255,255,0.1)',borderWidth:1,padding:10,
       titleFont:{family:'DM Sans',weight:'600',size:12},bodyFont:{family:'DM Sans',size:12},
@@ -535,12 +552,26 @@ function renderChart(){
     }},
     scales:{
       x:{type:'linear',min:0,max:216,
-        ticks:{callback:v=>v%12===0?v/12+'y':null,maxTicksLimit:20,color:'rgba(255,255,255,0.25)',font:{family:'DM Sans',size:10}},
+        ticks:{callback:function(v){const r=this.max-this.min;if(r>110)return v%12===0?v/12+'y':null;return (Math.round(v/12*10)/10)+'y';},maxTicksLimit:20,color:'rgba(255,255,255,0.25)',font:{family:'DM Sans',size:10}},
         grid:{color:'rgba(255,255,255,0.04)'},border:{color:'rgba(255,255,255,0.1)'}},
       y:{ticks:{color:'rgba(255,255,255,0.25)',font:{family:'DM Sans',size:10}},
         grid:{color:'rgba(255,255,255,0.04)'},border:{color:'rgba(255,255,255,0.1)'}}
     }
   }});
+  syncZoomUi();
+}
+
+// Yakınlaşınca tek parmak grafiği kaydırır (sayfa kaymaz); yakınlaşmamışken sayfa normal kayar
+function syncZoomUi(){
+  const zoomed=!!(chartInstance&&chartInstance.isZoomedOrPanned&&chartInstance.isZoomedOrPanned());
+  const cv=document.getElementById('mainChart');
+  if(cv)cv.style.touchAction=zoomed?'none':'pan-y';
+  document.getElementById('zoomReset').style.display=zoomed?'inline-block':'none';
+  document.getElementById('zoomHint').style.display=zoomed?'none':'inline';
+}
+function resetChartZoom(){
+  if(chartInstance&&chartInstance.resetZoom)chartInstance.resetZoom();
+  syncZoomUi();
 }
 
 function renderHistory(){
