@@ -26,10 +26,10 @@
   --text:#e8e8f0;--muted:#9a9ac4;--border:rgba(255,255,255,0.07);
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);font-family:'Suat El Yazisi',sans-serif;color:var(--text);min-height:100dvh;overscroll-behavior:none}
+body{line-height:1.15;background:var(--bg);font-family:'Suat El Yazisi',sans-serif;color:var(--text);min-height:100dvh;overscroll-behavior:none}
 .header{padding:52px 20px 16px;background:linear-gradient(180deg,rgba(244,162,97,0.08) 0%,transparent 100%);border-bottom:1px solid var(--border)}
 .header h1{font-family:'Suat El Yazisi',sans-serif;font-size:32.5px;letter-spacing:-.5px;background:linear-gradient(135deg,var(--ragip),var(--nusret));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.header p{font-size:15px;color:var(--muted);margin-top:3px}
+.header p{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap}
 .child-tabs{display:flex;border-bottom:1px solid var(--border);background:var(--surface)}
 .child-tab{flex:1;padding:14px;text-align:center;cursor:pointer;font-size:17.5px;font-weight:600;color:var(--muted);border:none;background:none;font-family:'Suat El Yazisi',sans-serif;transition:all .2s;position:relative}
 .child-tab::after{content:'';position:absolute;bottom:0;left:20%;right:20%;height:2px;border-radius:2px 2px 0 0;opacity:0;transition:opacity .2s}
@@ -37,25 +37,25 @@ body{background:var(--bg);font-family:'Suat El Yazisi',sans-serif;color:var(--te
 .child-tab.nusret.active{color:var(--nusret)}.child-tab.nusret::after{background:var(--nusret)}
 .child-tab.active::after{opacity:1}
 .main{padding:0 0 120px}
-.metric-tabs{display:flex;gap:8px;padding:16px 16px 0}
-.metric-tab{flex:1;padding:10px 8px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:15px;font-weight:600;font-family:'Suat El Yazisi',sans-serif;cursor:pointer;transition:all .15s;text-align:center}
+.metric-tabs{display:flex;gap:8px;padding:6px 16px 0}
+.metric-tab{flex:1;padding:7px 8px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:15px;font-weight:600;font-family:'Suat El Yazisi',sans-serif;cursor:pointer;transition:all .15s;text-align:center}
 .metric-tab.active-ragip{background:var(--ragip-dim);border-color:var(--ragip);color:var(--ragip)}
 .metric-tab.active-nusret{background:var(--nusret-dim);border-color:var(--nusret);color:var(--nusret)}
-.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:14px 16px}
-.stat-card{background:var(--card);border-radius:14px;padding:14px 12px;border:1px solid var(--border);text-align:center}
-.stat-label{font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:8px 16px 10px}
+.stat-card{background:var(--card);border-radius:14px;padding:9px 8px 10px;border:1px solid var(--border);text-align:center}
+.stat-label{font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:1px}
 .stat-value{font-family:'Suat El Yazisi',sans-serif;font-size:27.5px;letter-spacing:-.5px}
 .stat-value.ragip-c{color:var(--ragip)}.stat-value.nusret-c{color:var(--nusret)}
-.stat-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
-.pct-badge{display:inline-block;margin-top:5px;padding:2px 7px;border-radius:20px;font-size:12.5px;font-weight:600}
+.stat-sub{font-size:12.5px;color:var(--muted);margin-top:0}
+.pct-badge{display:inline-block;margin-top:3px;padding:1px 7px;border-radius:20px;font-size:12.5px;font-weight:600}
 .pct-badge.ragip-c{background:var(--ragip-dim);color:var(--ragip)}
 .pct-badge.nusret-c{background:var(--nusret-dim);color:var(--nusret)}
 
 /* Projection card */
-.projection-card{margin:0 16px 4px;background:var(--card);border-radius:14px;border:1px solid var(--border);padding:14px 16px;display:flex;align-items:center;gap:12px}
+.projection-card{margin:0 16px 12px;background:var(--card);border-radius:14px;border:1px solid var(--border);padding:10px 14px;display:flex;align-items:center;gap:12px}
 .projection-icon{font-size:27.5px;flex-shrink:0}
 .projection-body{flex:1}
-.projection-label{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}
+.projection-label{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:0}
 .projection-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .projection-val{font-family:'Suat El Yazisi',sans-serif;font-size:25px;letter-spacing:-.3px}
 .projection-val.ragip-c{color:var(--ragip)}.projection-val.nusret-c{color:var(--nusret)}
@@ -90,7 +90,7 @@ body{background:var(--bg);font-family:'Suat El Yazisi',sans-serif;color:var(--te
 .btn-del{background:none;border:none;color:var(--muted);font-size:22.5px;cursor:pointer;padding:4px;border-radius:6px;line-height:1}
 .btn-del:active{color:#ff6b6b}
 .empty-state{text-align:center;color:var(--muted);font-size:16px;padding:20px}
-.sync-bar{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 16px;font-size:14px;color:var(--muted);min-height:28px}
+.sync-bar{display:flex;align-items:center;justify-content:center;gap:6px;padding:3px 16px 0;font-size:14px;color:var(--muted);min-height:20px}
 .sync-dot{width:6px;height:6px;border-radius:50%;background:var(--muted);transition:background .3s}
 .sync-dot.syncing{background:#f4d03f;animation:pulse 1s infinite}
 .sync-dot.ok{background:#58d68d}.sync-dot.err{background:#e74c3c}
@@ -101,7 +101,7 @@ body{background:var(--bg);font-family:'Suat El Yazisi',sans-serif;color:var(--te
 .spinner.v{display:block}
 @keyframes spin{to{transform:rotate(360deg)}}
 .bottom-safe{height:env(safe-area-inset-bottom,16px)}
-.ref-note{text-align:center;font-size:12.5px;color:var(--muted);padding:4px 16px 14px;opacity:.7}
+.ref-note{text-align:center;font-size:12.5px;color:var(--muted);padding:4px 16px 8px;opacity:.7}
 </style>
 </head>
 <body>
@@ -130,6 +130,15 @@ body{background:var(--bg);font-family:'Suat El Yazisi',sans-serif;color:var(--te
 
   <div class="stats-row" id="statsRow"></div>
 
+  <div class="chart-card">
+    <div class="chart-bar">
+      <span class="zoom-hint" id="zoomHint">🔍 İki parmakla yakınlaştır</span>
+      <button class="zoom-reset" id="zoomReset" onclick="resetChartZoom()">Sıfırla</button>
+    </div>
+    <div class="chart-wrap"><canvas id="mainChart"></canvas></div>
+  </div>
+  <div class="ref-note" id="refNote">Neyzi O. et al., J Clin Res Pediatr Endocrinol 2015;7(4):280-293</div>
+
   <!-- Projection card — sadece boy/kilo -->
   <div class="projection-card" id="projectionCard" style="display:none">
     <div class="projection-icon">🔭</div>
@@ -139,15 +148,6 @@ body{background:var(--bg);font-family:'Suat El Yazisi',sans-serif;color:var(--te
       <div class="projection-sub" id="projectionSub"></div>
     </div>
   </div>
-
-  <div class="chart-card">
-    <div class="chart-bar">
-      <span class="zoom-hint" id="zoomHint">🔍 İki parmakla yakınlaştır</span>
-      <button class="zoom-reset" id="zoomReset" onclick="resetChartZoom()">Sıfırla</button>
-    </div>
-    <div class="chart-wrap"><canvas id="mainChart"></canvas></div>
-  </div>
-  <div class="ref-note" id="refNote">Neyzi O. et al., J Clin Res Pediatr Endocrinol 2015;7(4):280-293</div>
 
   <div class="add-section">
     <h3>Ölçüm Ekle</h3>
@@ -444,7 +444,7 @@ function renderStats(){
   if(!last){row.innerHTML=`<div class="stat-card" style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:16px;padding:20px">Henüz ölçüm yok</div>`;return;}
   const ageM=ageMonths(c.dob,last.date);
   const ageStr=ageM!==null?fmtAgeFull(c.dob,last.date):'—';
-  let html=`<div class="stat-card"><div class="stat-label">Yaş</div><div class="stat-value ${c.cls}" style="font-size:21px">${ageStr}</div><div class="stat-sub">${fmtDate(last.date)}</div></div>`;
+  let html=`<div class="stat-card"><div class="stat-label">Yaş</div><div class="stat-value ${c.cls}" style="text-wrap:balance;line-height:1.1;font-size:21px">${ageStr}</div><div class="stat-sub">${fmtDate(last.date)}</div></div>`;
   if(last.height){
     const pct=ageM!==null?valueToPct(HEIGHT_BOYS,HW_PCTS,ageM,last.height):null;
     html+=`<div class="stat-card"><div class="stat-label">Boy</div><div class="stat-value ${c.cls}">${last.height}</div><div class="stat-sub">cm</div>${pct!==null?`<div class="pct-badge ${c.cls}">${Math.round(pct)}. p</div>`:''}</div>`;
