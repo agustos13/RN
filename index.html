@@ -62,10 +62,9 @@ body{line-height:1.15;background:var(--bg);font-family:'Suat El Yazisi',sans-ser
 .projection-sep{color:var(--muted);font-size:15px}
 .projection-sub{font-size:14px;color:var(--muted)}
 
-.chart-card{margin:0 16px 4px;background:var(--card);border-radius:18px;border:1px solid var(--border);padding:16px}
+.chart-card{position:relative;margin:0 16px 4px;background:var(--card);border-radius:18px;border:1px solid var(--border);padding:16px}
 .chart-wrap{position:relative;height:260px}
-.chart-bar{display:flex;align-items:center;justify-content:space-between;min-height:26px;margin-bottom:6px}
-.zoom-hint{font-size:14px;color:var(--muted);opacity:.8}
+.chart-bar{position:absolute;top:10px;right:12px;z-index:2}
 .zoom-reset{display:none;padding:5px 12px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:15px;font-weight:600;font-family:'Suat El Yazisi',sans-serif;cursor:pointer}
 .zoom-reset:active{transform:scale(.96)}
 #mainChart{touch-action:pan-y}
@@ -90,10 +89,12 @@ body{line-height:1.15;background:var(--bg);font-family:'Suat El Yazisi',sans-ser
 .btn-del{background:none;border:none;color:var(--muted);font-size:22.5px;cursor:pointer;padding:4px;border-radius:6px;line-height:1}
 .btn-del:active{color:#ff6b6b}
 .empty-state{text-align:center;color:var(--muted);font-size:16px;padding:20px}
-.sync-bar{display:flex;align-items:center;justify-content:center;gap:6px;padding:3px 16px 0;font-size:14px;color:var(--muted);min-height:20px}
-.sync-dot{width:6px;height:6px;border-radius:50%;background:var(--muted);transition:background .3s}
-.sync-dot.syncing{background:#f4d03f;animation:pulse 1s infinite}
-.sync-dot.ok{background:#58d68d}.sync-dot.err{background:#e74c3c}
+.header{position:relative}
+.sync-icon{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:color .3s}
+.sync-icon .sync-tick{opacity:0;transition:opacity .3s}
+.sync-icon.ok{color:#58d68d}.sync-icon.ok .sync-tick{opacity:1}
+.sync-icon.syncing{color:#f4d03f;animation:pulse 1s infinite}
+.sync-icon.err{color:#e74c3c}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--card2);border:1px solid var(--border);color:var(--text);padding:10px 20px;border-radius:20px;font-size:16px;font-weight:500;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;z-index:100}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -107,6 +108,7 @@ body{line-height:1.15;background:var(--bg);font-family:'Suat El Yazisi',sans-ser
 <body>
 
 <div class="header">
+  <div class="sync-icon" id="syncIcon" title="Yükleniyor…" aria-label="Senkronizasyon durumu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 17.8 8.6 4.8 4.8 0 0 1 17.5 18z"/><path class="sync-tick" d="M9.2 13.2l2.2 2.2 3.6-3.8"/></svg></div>
   <h1>Ragıp & Nusret</h1>
   <p>Büyüme Takip · Neyzi 2015 Türk Referans Değerleri</p>
 </div>
@@ -117,10 +119,6 @@ body{line-height:1.15;background:var(--bg);font-family:'Suat El Yazisi',sans-ser
 </div>
 
 <div class="main">
-  <div class="sync-bar">
-    <div class="sync-dot" id="syncDot"></div>
-    <span id="syncText">Yükleniyor…</span>
-  </div>
 
   <div class="metric-tabs">
     <button class="metric-tab active-ragip" data-metric="height" onclick="selectMetric('height',this)">📏 Boy</button>
@@ -132,7 +130,6 @@ body{line-height:1.15;background:var(--bg);font-family:'Suat El Yazisi',sans-ser
 
   <div class="chart-card">
     <div class="chart-bar">
-      <span class="zoom-hint" id="zoomHint">🔍 İki parmakla yakınlaştır</span>
       <button class="zoom-reset" id="zoomReset" onclick="resetChartZoom()">Sıfırla</button>
     </div>
     <div class="chart-wrap"><canvas id="mainChart"></canvas></div>
@@ -340,8 +337,8 @@ function interpolateRow(table, ageM){
 }
 
 function setSyncState(s,t){
-  document.getElementById('syncDot').className='sync-dot '+s;
-  document.getElementById('syncText').textContent=t;
+  const el=document.getElementById('syncIcon');
+  el.className='sync-icon '+s;el.title=t;el.setAttribute('aria-label',t);
 }
 function showToast(msg){
   const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
@@ -569,7 +566,6 @@ function syncZoomUi(){
   const cv=document.getElementById('mainChart');
   if(cv)cv.style.touchAction=zoomed?'none':'pan-y';
   document.getElementById('zoomReset').style.display=zoomed?'inline-block':'none';
-  document.getElementById('zoomHint').style.display=zoomed?'none':'inline';
 }
 function resetChartZoom(){
   if(chartInstance&&chartInstance.resetZoom)chartInstance.resetZoom();
