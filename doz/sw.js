@@ -1,5 +1,5 @@
-const CACHE = 'doz-v2';
-const SHELL = ['./', './index.html', './doz.js'];
+const CACHE = 'doz-v3';
+const SHELL = ['./', './index.html', './doz.js?v=3'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -19,7 +19,7 @@ self.addEventListener('fetch', e => {
   // Google Apps Script, fontlar, Chart.js gibi dış istekler ve POST'lar olduğu gibi geçsin
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
   e.respondWith(
-    fetch(req)
+    fetch(req.url, { cache: 'no-cache' })
       .then(res => {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(req, copy));
