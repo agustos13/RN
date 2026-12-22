@@ -21,12 +21,12 @@ a{color:var(--ink)}small,.mut{color:var(--mut);font-size:15px}[hidden]{display:n
 #out{display:grid;gap:16px}#out:empty{display:none}
 .card{background:var(--card);border-radius:18px;padding:16px;display:grid;gap:12px}
 .strip{background:var(--ink);color:#0f0f1a;border-radius:10px;padding:9px 12px;font-weight:700}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two{display:grid;gap:10px}@media(min-width:600px){.two{grid-template-columns:1fr 1fr}}
 .kid{background:var(--in);border-radius:14px;padding:12px;border-top:4px solid var(--c)}
 .ragip{--c:var(--ragip)}.nusret{--c:var(--nusret)}
 .n{color:var(--c);font-size:26px;font-weight:700}
-.big{font-size:clamp(25px,7.4vw,42px);font-weight:800;line-height:1.1;color:var(--c);margin:8px 0 4px}
-.freq{font-weight:700;line-height:1.3}.stop{color:var(--stop);font-weight:700;margin-top:8px}.warn{color:var(--warn)}
+.big{font-size:clamp(40px,14vw,58px);font-weight:800;line-height:1.05;color:var(--c);margin-bottom:8px;white-space:nowrap}.lab{display:block;margin-top:8px}@media(min-width:600px){.big{font-size:44px}}
+.freq{font-size:18px;font-weight:700;line-height:1.35}.kid small{display:inline-block}.kid small.lab{display:block}.stop{color:var(--stop);font-weight:700;margin-top:8px}.warn{color:var(--warn)}
 ul{padding-left:20px;display:grid;gap:6px;font-size:16px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline}
 label{display:grid;gap:4px;font-size:15px;color:var(--mut)}label input,label select{color:var(--ink)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
@@ -62,14 +62,14 @@ const cur=k=>{const s=$('w-'+k).value.trim();if(!$('wbox').hidden&&s){const m=D.
 const box=(k,html)=>{const c=cur(k);return `<div class="kid ${k}"><div class="n">${K[k].n}</div><small>${c?D.f(c.kg)+' kg':'kilo yok'}, ${D.age(K[k].dob).y} yaş</small>${c?html(c):'<p class="stop">Kilo okunamadı. Aşağıdan elle gir.</p>'}</div>`};
 function card(d){const rs={};
  const two=ids.map(k=>box(k,c=>{const r=rs[k]=D.calc(d,c.kg,D.age(K[k].dob).y);
-  return r.stop?`<p class="stop">${esc(r.stop)}</p>`:`<div class="big">${r.big}</div><p class="freq">${esc(r.freq)}</p><small>${esc(r.how)}</small>`})).join('');
+  return r.stop?`<p class="stop">${esc(r.stop)}</p>`:`<small class="lab">Tek seferlik doz</small><div class="big">${r.big}</div><p class="freq">${esc(r.kez)}</p><p class="freq">Günlük toplam: ${esc(r.top)}</p><small>${esc(r.how)}</small>`})).join('');
  const det=ids.filter(k=>rs[k]?.lines?.length).map(k=>`<p><b>${K[k].n}</b></p><ul>${rs[k].lines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('');
  return `<article class="card"><h2>${esc(d.ad)}</h2><div class="strip">Şişede ${esc(d.kons)} yazmalı</div><div class="two">${two}</div>`
  +(d.tip==='ibu'?'<p class="warn">Büyük yazan, ürün bilgisindeki yaş tablosunun dozu. Aynı belgenin kilo hesabı daha yüksek çıkabilir, ayrıntıda.</p>':'')
  +`<ul>${d.uyari.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${det?`<details><summary>Günlük üst sınır ve hesap ayrıntısı</summary>${det}</details>`:''}<small>Kaynak: <a href="${encodeURI(d.src)}">${esc(d.srcn)}</a></small></article>`}
 function man(){const v=i=>D.num($(i).value),ok=['m1','m3','m5','m6'].every(i=>v(i)>0)&&$('m2').value;
  $('mout').innerHTML=!ok?'':ids.map(k=>box(k,c=>{const r=D.manual(c.kg,v('m1'),$('m2').value,v('m3'),$('m4').value.trim()?v('m4'):null,v('m5'),v('m6'));
- return r?`<div class="big">${D.f(r.ml)} ml</div><p class="freq">günde ${r.n} kez</p><small>${D.f(r.mg)} mg/doz, günde toplam ${D.f(r.mg*r.n)} mg${r.cap?', tek doz sınırı uygulandı':''}</small>`:'<p class="stop">Girilen rakamları kontrol et.</p>'})).join('')}
+ return r?`<small class="lab">Tek seferlik doz</small><div class="big">${D.f(r.ml)} ml</div><p class="freq">Günde ${r.n} kez</p><p class="freq">Günlük toplam: ${D.f(r.ml*r.n)} ml (${D.f(r.mg*r.n)} mg)</p><small>Doz başına ${D.f(r.mg)} mg${r.cap?', tek doz sınırı uygulandı':''}</small>`:'<p class="stop">Girilen rakamları kontrol et.</p>'})).join('')}
 function draw(){const q=$('q').value,on=D.norm(q).length>=3,l=on?D.find(q):[],n=on?D.note(q):null;
  $('out').innerHTML=l.map(card).join('');
  $('note').innerHTML=n?`<p class="${n.stop?'stop':'warn'}">${esc(n.t)}</p>`:on&&!l.length?'<p class="warn">Bu ad veya form listede yok. Dozu tahmin etmiyorum, reçetedeki ya da prospektüsteki rakamı aşağıya gir.</p>':'';
