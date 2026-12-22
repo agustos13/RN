@@ -20,6 +20,7 @@ a{color:var(--ink)}small,.mut{color:var(--mut);font-size:15px}[hidden]{display:n
 .link{background:none;border:0;padding:0;min-height:44px;width:auto;text-decoration:underline;cursor:pointer;font-size:16px;margin-right:16px}
 #out{display:grid;gap:16px}#out:empty{display:none}
 .card{background:var(--card);border-radius:18px;padding:16px;display:grid;gap:12px}
+.par120{background:#6a2fb5;--mut:#eadcff}.par250{background:#f57c00;color:#1a0a00}.par250>small,.par250>small a{color:#1a0a00}.card .kid{color:var(--ink);--mut:#b0b0d0}
 .strip{background:var(--ink);color:#0f0f1a;border-radius:10px;padding:9px 12px;font-weight:700}
 .two{display:grid;gap:10px}@media(min-width:600px){.two{grid-template-columns:1fr 1fr}}
 .kid{background:var(--in);border-radius:14px;padding:12px;border-top:4px solid var(--c)}
@@ -64,7 +65,7 @@ function card(d){const rs={};
  const two=ids.map(k=>box(k,c=>{const r=rs[k]=D.calc(d,c.kg,D.age(K[k].dob).y);
   return r.stop?`<p class="stop">${esc(r.stop)}</p>`:`<small class="lab">Tek seferlik doz</small><div class="big">${r.big}</div><p class="freq">${esc(r.kez)}</p><p class="freq">Günlük toplam: ${esc(r.top)}</p><small>${esc(r.how)}</small>`})).join('');
  const det=ids.filter(k=>rs[k]?.lines?.length).map(k=>`<p><b>${K[k].n}</b></p><ul>${rs[k].lines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('');
- return `<article class="card"><h2>${esc(d.ad)}</h2><div class="strip">Şişede ${esc(d.kons)} yazmalı</div><div class="two">${two}</div>`
+ return `<article class="card ${d.id}"><h2>${esc(d.ad)}</h2><div class="strip">Şişede ${esc(d.kons)} yazmalı</div><div class="two">${two}</div>`
  +(d.tip==='ibu'?'<p class="warn">Büyük yazan, ürün bilgisindeki yaş tablosunun dozu. Aynı belgenin kilo hesabı daha yüksek çıkabilir, ayrıntıda.</p>':'')
  +`<ul>${d.uyari.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${det?`<details><summary>Günlük üst sınır ve hesap ayrıntısı</summary>${det}</details>`:''}<small>Kaynak: <a href="${encodeURI(d.src)}">${esc(d.srcn)}</a></small></article>`}
 function man(){const v=i=>D.num($(i).value),ok=['m1','m3','m5','m6'].every(i=>v(i)>0)&&$('m2').value;
