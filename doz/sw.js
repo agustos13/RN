@@ -1,4 +1,4 @@
-const CACHE = 'doz-v5';
+const CACHE = 'doz-v6';
 const SHELL = ['./', './index.html', './doz.js?v=3'];
 
 self.addEventListener('install', e => {
