@@ -11,6 +11,20 @@
 :root{color-scheme:dark;--bg:#0f0f1a;--card:#1e1e35;--in:#16162a;--ink:#f0f0f7;--mut:#b0b0d0;--line:#38385a;--ragip:#f4a261;--nusret:#48cae4;--warn:#ffd166;--stop:#ff8a80}
 *{box-sizing:border-box;min-width:0;margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
+.header{padding:18px 20px 12px;background:linear-gradient(180deg,rgba(244,162,97,0.08) 0%,transparent 100%);border-bottom:1px solid rgba(255,255,255,.07)}
+.header h1{font-weight:700;line-height:1.15;font-family:'Suat El Yazisi',sans-serif;font-size:32.5px;letter-spacing:-.5px;background:linear-gradient(135deg,var(--ragip),var(--nusret));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.header p{line-height:1.15;font-family:'Suat El Yazisi',sans-serif;font-size:12px;color:#9a9ac4;margin-top:2px;white-space:nowrap}
+.header{position:relative}
+.nav-btn{position:absolute;top:14px;right:14px;min-height:40px;display:flex;align-items:center;gap:5px;padding:4px 11px 4px 9px;border-radius:12px;border:1.5px solid var(--nusret);background:rgba(72,202,228,.15);color:var(--nusret);font-family:'Suat El Yazisi',sans-serif;font-size:18px;font-weight:700;line-height:1;text-decoration:none}
+.nav-btn::before{content:'';position:absolute;inset:-6px}
+.nav-btn:active{transform:scale(.96)}.nav-btn:focus-visible{outline:2px solid var(--nusret);outline-offset:2px}
+.sync-icon{position:absolute;top:56px;right:24px;width:24px;height:22px;display:flex;align-items:center;justify-content:center;color:#9a9ac4;transition:color .3s}
+.sync-icon .sync-tick{opacity:0;transition:opacity .3s}
+.sync-icon.ok{color:#58d68d}.sync-icon.ok .sync-tick{opacity:1}
+.sync-icon.syncing{color:#f4d03f;animation:pulse 1s infinite}
+.sync-icon.err{color:#e74c3c}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@media(max-width:399px){.nav-btn{padding-left:11px}.nav-btn svg{display:none}}
 main{max-width:680px;margin:auto;padding:20px 16px 48px;display:grid;gap:16px}
 h1,.n{font-family:'Suat El Yazisi',system-ui,sans-serif;line-height:1.05}
 h1{font-size:34px}h2{font-size:20px;line-height:1.25}
@@ -31,8 +45,13 @@ a{color:var(--ink)}small,.mut{color:var(--mut);font-size:15px}[hidden]{display:n
 ul{padding-left:20px;display:grid;gap:6px;font-size:16px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline}
 label{display:grid;gap:4px;font-size:15px;color:var(--mut)}label input,label select{color:var(--ink)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
-</style></head><body><main>
-<h1>Ragıp & Nusret doz</h1>
+</style></head><body><div class="header">
+  <div class="sync-icon" id="syncIcon" title="Yükleniyor…" aria-label="Senkronizasyon durumu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 17.8 8.6 4.8 4.8 0 0 1 17.5 18z"/><path class="sync-tick" d="M9.2 13.2l2.2 2.2 3.6-3.8"/></svg></div>
+  <a class="nav-btn" href="../"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M7 16c5-1 6-8 12-10"/></svg>Büyüme</a>
+  <h1>Ragıp & Nusret</h1>
+  <p>İlaç Dozu · Kısa Ürün Bilgisi Değerleri</p>
+</div>
+<main>
 <label for="q">İlaç adı<input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Calpol, Dolven, Zyrtec…"></label>
 <div id="note" aria-live="polite"></div>
 <section id="out" aria-live="polite"></section>
@@ -75,10 +94,11 @@ function draw(){const q=$('q').value,on=D.norm(q).length>=3,l=on?D.find(q):[],n=
  $('out').innerHTML=l.map(card).join('');
  $('note').innerHTML=n?`<p class="${n.stop?'stop':'warn'}">${esc(n.t)}</p>`:on&&!l.length?'<p class="warn">Bu ad veya form listede yok. Dozu tahmin etmiyorum, reçetedeki ya da prospektüsteki rakamı aşağıya gir.</p>':'';
  $('man').hidden=!on||!!l.length||!!n?.stop;man()}
-function sync(){const h=ids.filter(k=>rec[k]);
+function cloud(s,t){const e=$('syncIcon');e.className='sync-icon '+s;e.title=t;e.setAttribute('aria-label',t)}
+function sync(){cloud(live?'ok':'err',live?'Senkronize':'Bağlantı hatası');const h=ids.filter(k=>rec[k]);
  $('sync').innerHTML=(h.length?h.map(k=>`${K[k].n} ${D.f(rec[k].kg)} kg (${dt(rec[k].t)})`).join(', ')+'. ':'')+(live?'Büyüme tablosundan şimdi okundu.':h.length?'<span class="warn">Tablo şu an okunamadı, bu telefonda kayıtlı son kilolar.</span>':'Tablo okunamadı, kiloyu elle gir.')
  +(h.some(k=>Date.now()-rec[k].t>90*864e5)?' <span class="warn">90 günden eski kilo var, vermeden önce tart.</span>':'')}
-async function load(){$('sync').textContent='Kilolar okunuyor…';
+async function load(){cloud('syncing','Yükleniyor…');$('sync').textContent='Kilolar okunuyor…';
  const r=await Promise.allSettled(ids.map(async k=>{const a=await(await fetch(API+'?child='+k)).json(),x=D.last([[],...a.map(m=>[m.date,m.height,m.weight])]);if(!x)throw 0;rec[k]=x}));
  live=r.every(x=>x.status==='fulfilled');if(live)try{localStorage.setItem('doz-kilo',JSON.stringify(rec))}catch(e){}
  sync();draw()}

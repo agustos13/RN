@@ -90,7 +90,10 @@ body{line-height:1.15;background:var(--bg);font-family:'Suat El Yazisi',sans-ser
 .btn-del:active{color:#ff6b6b}
 .empty-state{text-align:center;color:var(--muted);font-size:16px;padding:20px}
 .header{position:relative}
-.sync-icon{position:absolute;top:20px;right:20px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:color .3s}
+.nav-btn{position:absolute;top:14px;right:14px;min-height:40px;display:flex;align-items:center;gap:5px;padding:4px 11px 4px 9px;border-radius:12px;border:1.5px solid var(--nusret);background:rgba(72,202,228,.15);color:var(--nusret);font-family:'Suat El Yazisi',sans-serif;font-size:18px;font-weight:700;line-height:1;text-decoration:none}
+.nav-btn::before{content:'';position:absolute;inset:-6px}
+.nav-btn:active{transform:scale(.96)}.nav-btn:focus-visible{outline:2px solid var(--nusret);outline-offset:2px}
+.sync-icon{position:absolute;top:56px;right:24px;width:24px;height:22px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:color .3s}
 .sync-icon .sync-tick{opacity:0;transition:opacity .3s}
 .sync-icon.ok{color:#58d68d}.sync-icon.ok .sync-tick{opacity:1}
 .sync-icon.syncing{color:#f4d03f;animation:pulse 1s infinite}
@@ -109,6 +112,7 @@ body{line-height:1.15;background:var(--bg);font-family:'Suat El Yazisi',sans-ser
 
 <div class="header">
   <div class="sync-icon" id="syncIcon" title="Yükleniyor…" aria-label="Senkronizasyon durumu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 17.8 8.6 4.8 4.8 0 0 1 17.5 18z"/><path class="sync-tick" d="M9.2 13.2l2.2 2.2 3.6-3.8"/></svg></div>
+  <a class="nav-btn" href="doz/"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v4H9zM9 7c0 2-3 2-3 5v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7c0-3-3-3-3-5M12 12v5M9.5 14.5h5"/></svg>Doz</a>
   <h1>Ragıp & Nusret</h1>
   <p>Büyüme Takip · Neyzi 2015 Türk Referans Değerleri</p>
 </div>
