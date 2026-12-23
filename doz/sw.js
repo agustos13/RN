@@ -1,5 +1,5 @@
-const CACHE = 'doz-v6';
-const SHELL = ['./', './index.html', './doz.js?v=3'];
+const CACHE = 'doz-v7';
+const SHELL = ['./', './index.html', './doz.js?v=7'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

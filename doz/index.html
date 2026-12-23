@@ -52,7 +52,7 @@ label{display:grid;gap:4px;font-size:15px;color:var(--mut)}label input,label sel
   <p>İlaç Dozu · Kısa Ürün Bilgisi Değerleri</p>
 </div>
 <main>
-<label for="q">İlaç adı<input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Calpol, Dolven, Zyrtec…"></label>
+<label for="q">İlaç adı<input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Calpol, Augmentin, Zyrtec…"></label>
 <div id="note" aria-live="polite"></div>
 <section id="out" aria-live="polite"></section>
 <section id="man" class="card" hidden><h2>Reçete veya kutu bilgisiyle hesapla</h2>
@@ -67,9 +67,9 @@ label{display:grid;gap:4px;font-size:15px;color:var(--mut)}label input,label sel
 <section><p id="sync" class="mut" role="status">Kilolar okunuyor…</p>
 <button class="link" id="reload">Yeniden oku</button><button class="link" id="wbtn">Kiloyu elle gir</button>
 <div id="wbox" class="grid" hidden><label>Ragıp (kg)<input id="w-ragip" inputmode="decimal"></label><label>Nusret (kg)<input id="w-nusret" inputmode="decimal"></label></div></section>
-<p class="mut">Dozlar ürünlerin kısa ürün bilgisi ve kullanma talimatından alındı, 22 Aralık 2026'da kontrol edildi. Elindeki şişenin prospektüsü farklıysa prospektüs geçerlidir. Zehir Danışma: 114. Acil: 112.</p>
+<p class="mut">Dozlar ürünlerin kısa ürün bilgisi ve kullanma talimatından alındı, 22–23 Aralık 2026'da kontrol edildi. Elindeki şişenin prospektüsü farklıysa prospektüs geçerlidir. Zehir Danışma: 114. Acil: 112.</p>
 </main>
-<script src="doz.js?v=3"></script>
+<script src="doz.js?v=7"></script>
 <script>{
 const API='https://script.google.com/macros/s/AKfycbxyi2q0FFJey8Y_bU6LE6R-AuZxaI9LAZdzS5om1E8tXWvc00RQiN2xvfONz_g-KNeH/exec';
 const $=i=>document.getElementById(i),D=self.DOZ;
@@ -82,9 +82,9 @@ const cur=k=>{const s=$('w-'+k).value.trim();if(!$('wbox').hidden&&s){const m=D.
 const box=(k,html)=>{const c=cur(k);return `<div class="kid ${k}"><div class="n">${K[k].n}</div><small>${c?D.f(c.kg)+' kg':'kilo yok'}, ${D.age(K[k].dob).y} yaş</small>${c?html(c):'<p class="stop">Kilo okunamadı. Aşağıdan elle gir.</p>'}</div>`};
 function card(d){const rs={};
  const two=ids.map(k=>box(k,c=>{const r=rs[k]=D.calc(d,c.kg,D.age(K[k].dob).y);
-  return r.stop?`<p class="stop">${esc(r.stop)}</p>`:`<small class="lab">Tek seferlik doz</small><div class="big">${r.big}</div><p class="freq">${esc(r.kez)}</p><p class="freq">Günlük toplam: ${esc(r.top)}</p><small>${esc(r.how)}</small>`})).join('');
+  return r.stop?`<p class="stop">${esc(r.stop)}</p>`:(r.rej||[r]).map(x=>`<small class="lab">${x.ad?`<b>${esc(x.ad)}</b>`:"Tek seferlik doz"}</small>${x.ad?"<small>Tek seferlik doz</small>":""}<div class="big">${x.big}</div><p class="freq">${esc(x.kez)}</p><p class="freq">Günlük toplam: ${esc(x.top)}</p><small>${esc(x.how)}</small>`).join("")+(r.uy?`<p class="warn">${esc(r.uy)}</p>`:"")})).join('');
  const det=ids.filter(k=>rs[k]?.lines?.length).map(k=>`<p><b>${K[k].n}</b></p><ul>${rs[k].lines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('');
- return `<article class="card ${d.id}"><h2>${esc(d.ad)}</h2><div class="strip">Şişede ${esc(d.kons)} yazmalı</div><div class="two">${two}</div>`
+ return `<article class="card ${d.id}"><h2>${esc(d.ad)}</h2><div class="strip">${esc(d.serit||`Şişede ${d.kons} yazmalı`)}</div>${d.rx?`<p class="warn">Reçeteli ilaç. Reçetede yazan doz geçerli, bunlar ürün bilgisindeki dozlar.</p>`:""}<div class="two">${two}</div>`
  +(d.tip==='ibu'?'<p class="warn">Büyük yazan, ürün bilgisindeki yaş tablosunun dozu. Aynı belgenin kilo hesabı daha yüksek çıkabilir, ayrıntıda.</p>':'')
  +`<ul>${d.uyari.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${det?`<details><summary>Günlük üst sınır ve hesap ayrıntısı</summary>${det}</details>`:''}<small>Kaynak: <a href="${encodeURI(d.src)}">${esc(d.srcn)}</a></small></article>`}
 function man(){const v=i=>D.num($(i).value),ok=['m1','m3','m5','m6'].every(i=>v(i)>0)&&$('m2').value;
@@ -93,6 +93,7 @@ function man(){const v=i=>D.num($(i).value),ok=['m1','m3','m5','m6'].every(i=>v(
 function draw(){const q=$('q').value,on=D.norm(q).length>=3,l=on?D.find(q):[],n=on?D.note(q):null;
  $('out').innerHTML=l.map(card).join('');
  $('note').innerHTML=n?`<p class="${n.stop?'stop':'warn'}">${esc(n.t)}</p>`:on&&!l.length?'<p class="warn">Bu ad veya form listede yok. Dozu tahmin etmiyorum, reçetedeki ya da prospektüsteki rakamı aşağıya gir.</p>':'';
+ if(on&&!l.length&&!n?.stop)$('note').innerHTML+=`<p><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent('site:titck.gov.tr '+q+' kısa ürün bilgisi pozoloji')}">Ürün bilgisini TİTCK'de ara</a></p>`;
  $('man').hidden=!on||!!l.length||!!n?.stop;man()}
 function cloud(s,t){const e=$('syncIcon');e.className='sync-icon '+s;e.title=t;e.setAttribute('aria-label',t)}
 function sync(){cloud(live?'ok':'err',live?'Senkronize':'Bağlantı hatası');const h=ids.filter(k=>rec[k]);
